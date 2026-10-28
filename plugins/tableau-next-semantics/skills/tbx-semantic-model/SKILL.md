@@ -39,6 +39,30 @@ Each model in `GET /ssot/semantic/models` advertises these as `semantic*Url` pro
 **Use these for every incremental change.** Reserve the full PUT for bulk rewrites where you have
 just re-GET'd and diffed. When you must PUT: re-GET immediately before, and diff.
 
+### The model-level scalar trap (destroyed a model 2026-08-13, read this)
+
+There is **no granular endpoint for model-level properties**: `businessPreferences`, `agentEnabled`,
+`label`, `currency`. Changing one means a PUT on the model root, and that PUT is full state over
+**every collection at once**.
+
+The trap is that a model GET returns the entire model inline, including
+`semanticDataObjects`, `semanticCalculatedDimensions`, `semanticCalculatedMeasurements`,
+`semanticRelationships` and `semanticMetrics`. That payload is enormous, so the instinct is to strip
+the collections and send back only the scalar you want to change. **Doing so deletes all of them.**
+
+A single PUT to set `businessPreferences` wiped 10 data objects, 9 relationships, 51 calculated
+fields and 6 metrics. The model shell and the new preferences survived, so the call looked like it
+worked: it returned the model with `apiName` populated and no error. The loss was only visible on
+the next GET of a sub-resource.
+
+**The rule:** when you PUT the model root, echo back every collection exactly as the GET returned it,
+and change only the scalar. Drop `createdBy` / `createdDate` / `lastModifiedBy` / `lastModifiedDate` /
+`id` / `cacheKey`, and nothing else.
+
+**Cheaper and safer:** set model-level scalars at creation time in the `POST` that makes the model,
+before any content exists, so there is nothing to lose. If you must change one later on a populated
+model, count the sub-resources before and after and fail loudly if the counts move.
+
 ---
 
 ## `create` — a model needs exactly three fields
