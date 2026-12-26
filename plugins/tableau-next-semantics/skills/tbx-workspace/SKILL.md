@@ -35,7 +35,7 @@ REST equivalent, and `AnalyticsWorkspace` is `createable: false` on the sObject 
 Metadata API type, suffix `.uawork`, directory `analyticsWorkspaces/`. Retrieve is verified, with 19
 workspaces coming back cleanly from `{{YOUR_DEV_ORG}}`, which means a workspace can at minimum be
 versioned and diffed as a file. Deploy has **not** been tested. Same lesson as `tbx-viz` and
-`tbx-dashboard`: an sObject describe saying `createable: false` says nothing about the Metadata API,
+`tabnext-dashboard-skill`: an sObject describe saying `createable: false` says nothing about the Metadata API,
 so check `sf org list metadata-types` before concluding a thing cannot be written.
 
 ```bash
@@ -148,6 +148,6 @@ all five.
 | Semantic model | `POST /ssot/semantic/models` + sub-resources | documented REST ✓ (`tbx-semantic-model`) |
 | Workspace + asset links | `AnalyticsController` Aura for create/attach; `.uawork` metadata retrieves | **undocumented for create**, retrieve supported |
 | Visualization | `.uaviz` metadata, or the `AnalyticsVisualization` sObject | documented ✓ (`tbx-viz`) |
-| Dashboard | `.uadash` metadata | validated, not yet performed (`tbx-dashboard`) |
+| Dashboard | Beta MCP connector or App Template Framework | works; the `.uadash` deploy failed (`tabnext-dashboard-skill`) |
 
-Related: `tbx-dataobject`, `tbx-semantic-model`, `tbx-viz`, `tbx-dashboard`.
+Related: `tbx-dataobject`, `tbx-semantic-model`, `tbx-viz`, `tabnext-dashboard-skill`.

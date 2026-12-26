@@ -238,4 +238,4 @@ version ceiling, not a general defect.
 A viz spec can get into a corrupted state that survives a revert, producing save error
 `-1665391842`. Save often, and abandon a poisoned sheet rather than fighting it.
 
-Related: `tbx-workspace`, `tbx-dashboard`, `tbx-semantic-model`.
+Related: `tbx-workspace`, `tabnext-dashboard-skill`, `tbx-semantic-model`.

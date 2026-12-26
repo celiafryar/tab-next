@@ -44,7 +44,7 @@ Seven newer skills that run the full asset lifecycle **entirely over REST**. No 
 | **tbx-datatransform** | Combines and reshapes Data Lake Objects with Batch Data Transforms, including UNION, which Data Cloud calls APPEND. Covers the STL definition format and the field-alignment rules that decide whether a union produces real rows or silent nulls. | verified live; STL export/import round-trip not yet exercised |
 | **tbx-workspace** | Creates workspaces, attaches assets to them, and digests what an existing workspace holds. Create and attach ride on Aura actions the UI uses, since no documented REST path exists yet. | partial: create and attach verified, digest designed but not yet exercised |
 | **tbx-viz** | Reads, versions, and ports visualizations. The real chart spec is the Metadata API's `.uaviz-meta.xml`, whose `visualSpecification` is base64-encoded JSON holding marks, encodings, axes, and all formatting. | partial: reading verified live, create not yet exercised |
-| **tbx-dashboard** | Digests dashboard structure: pages, widgets, layouts, grid geometry, and which dashboards use a metric before you rename it. Retrieves the whole dashboard as a `.uadash-meta.xml`. | partial: retrieve verified live, create validated but not yet performed |
+| **tabnext-dashboard-skill** (formerly tbx-dashboard) | Builds and edits dashboards through the Tableau Next Beta MCP connector: text, filters, visualizations, and their placement. Also digests dashboard structure, retrieves a whole dashboard as a `.uadash-meta.xml`, and finds which dashboards use a metric before you rename it. | partial: create, edit, and retrieve verified live; metric, image, button, and container widgets not yet exercised through the connector |
 
 The status column is honest by design. "Verified live" means exercised against a live org with the result checked; "partial" and "unsolved" mean exactly that. Open threads live in `TBX-TODO.md` at the repo root.
 
@@ -202,7 +202,7 @@ The skills already encode these. They are worth knowing anyway, because most are
 
 Stated plainly because pretending otherwise costs more later. Details and hypotheses live in `TBX-TODO.md`.
 
-- **Dashboard creation is validated but unproven.** Every dashboard sObject is `createable: false`, which is why this was long recorded as unsolved. That was the wrong layer: `AnalyticsDashboard` is a Metadata API type (`.uadash`), all 24 dashboards in a test org retrieved cleanly on 2026-08-12, and a validate-only deploy under a new developer name returned `State: Created`. Nobody has deployed one for real or opened the result, so treat create as untested until someone does.
+- **Dashboard creation works on two routes, not all.** The Tableau Next Beta MCP connector (`create_dashboard`, `edit_dashboard`) was verified on 2026-12-26 in one org, and an App Template Framework `DashboardUpsert` node on 2026-08-18. In August 2026 a real Metadata API deploy failed even though the validate-only deploy passed, and so did a direct REST create. The regular Tableau Next MCP server is read only, so check which connector you have.
 - **Staging a new CSV still requires a live browser session.** The REST stream create points at a file already staged in S3, and the presigned-credential call is Aura-only, so a Lightning session must move the bytes: the UI wizard today, with an in-page staging route proven live but not yet packaged into the skills. The Bulk Ingestion API would make ingest truly CLI-only, but it lives on a different host behind a Data Cloud token exchange and needs a connected app plus an Ingestion API connector the org does not have yet.
 - **A REST-built model once refused to open in the model editor** (`markup://aura:noAccess`) while validating clean; the condition cleared unexplained, and a 2026-08-07 re-test with a fresh REST-built model opened cleanly. Kept on the verification checklist ("the model opens in the editor") rather than treated as a live bug; history in `TBX-TODO.md`.
 - **Workspace create and attach ride on undocumented Aura actions.** They work, but treat them as evidence of what the UI does rather than a contract.
@@ -234,7 +234,7 @@ tab-next/
         tbx-datatransform/
         tbx-workspace/
         tbx-viz/
-        tbx-dashboard/
+        tabnext-dashboard-skill/
     tableau-next-app-templates/      # one plugin, one skill
       .claude-plugin/
         plugin.json                  # the plugin manifest
@@ -320,7 +320,7 @@ There is a third copy to keep in step: the backup in `celia-claude-sync/claude-s
 ## Roadmap
 
 - Automate file staging so ingest is truly CLI-only. The Bulk Ingestion API is the supported route; standing it up takes a connected app, a Data Cloud token exchange to the tenant's `c360a` host, and an Ingestion API connector in the org.
-- Investigate the Metadata API as a supported dashboard-creation path.
+- Exercise the remaining dashboard widgets (metric, image, button, container) and multi-page dashboards through the Beta MCP connector.
 - Capture DMO mapping, so sibling files can present as one table without duplicating storage.
 - Exercise the Batch Data Transform export/import round-trip, and creating a transform over REST from scratch.
 - Validate the Snowflake and dbt extraction skill against a live source and promote it from templates to confirmed.

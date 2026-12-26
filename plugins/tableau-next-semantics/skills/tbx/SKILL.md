@@ -2,7 +2,7 @@
 name: tbx
 description: >-
   Orchestrator for the tbx-* Tableau Next / Data 360 skill family. Routes a request to the right
-  specific skill (tbx-dataobject, tbx-semantic-model, tbx-workspace, tbx-viz, tbx-dashboard) and
+  specific skill (tbx-dataobject, tbx-semantic-model, tbx-workspace, tbx-viz, tabnext-dashboard-skill) and
   owns the end-to-end sequences — build a workspace from raw CSVs, or digest an existing workspace
   and recreate it elsewhere. Start here when the task spans more than one layer.
 ---
@@ -20,7 +20,7 @@ single-concern so a side-track doesn't cost you the rest.
 | Create or change a semantic model, add objects / calcs / metrics / relationships | **`tbx-semantic-model`** | `create` `describe` `add` `deploy` `delete` |
 | Create a workspace, attach assets, enumerate what a workspace holds | **`tbx-workspace`** | `create` `attach` `digest` |
 | Read or build a visualization | **`tbx-viz`** | `read` `create` `recreate` |
-| Read a dashboard (create is unsolved) | **`tbx-dashboard`** | `digest` |
+| Build, edit, or read a dashboard | **`tabnext-dashboard-skill`** | `create` `digest` `port` |
 | Formula syntax, metric rules, description authoring, geo roles | `tableau-semantics-dx` and friends | — |
 
 ## Sequence A — build from raw files
@@ -38,8 +38,7 @@ single-concern so a side-track doesn't cost you the rest.
    workspace looks empty.
 6. **Mock first, then build only what the user approves.** Generate a simple static HTML mock of
    the proposed visualizations and dashboard layout, discuss it with the user, and iterate; keep
-   it low-fi. Then `tbx-viz` for the approved charts, and dashboards in the UI (create is not yet
-   scriptable). This family's job is everything BEFORE this point: once the semantic model is
+   it low-fi. Then `tbx-viz` for the approved charts, and `tabnext-dashboard-skill` for the dashboard. This family's job is everything BEFORE this point: once the semantic model is
    loaded with its definitions, visualization and dashboard design is user-led, not automated.
 
 ## Sequence B — digest an existing workspace and recreate it elsewhere
@@ -48,7 +47,7 @@ single-concern so a side-track doesn't cost you the rest.
    GraphQL endpoint, or straight SOQL.
 2. **`tbx-semantic-model describe`** — GET the model. **Unescape HTML** before reusing any string.
 3. **`tbx-viz read`** — `AnalyticsVisualization` + its `AnalyticsVizField` rows.
-4. **`tbx-dashboard digest`** — structure is readable; rebuilding is manual for now.
+4. **`tabnext-dashboard-skill digest`**: read the structure, then rebuild it with `create`.
 5. Recreate in dependency order: data objects -> semantic model -> workspace -> viz -> dashboards.
    Repoint `AnalyticsWorkspaceId` and any `SemanticObjectApiName` / `SemanticFieldApiName`.
 
@@ -138,7 +137,8 @@ help if the service context has none.
 - **Namespaced orgs** still fail semantic model validation with `CDP_DATA_OBJECT_FIELDS_NOT_FOUND`.
   That is a separate, genuinely namespace-specific defect. A managed package requires a namespace, so
   this remains a hard blocker for packaging.
-- **Dashboard creation** still fails through every API (see `tbx-dashboard`).
+- **Dashboard creation** failed in August 2026 through the Metadata API and direct REST. It works through the Beta MCP
+  connector and the App Template Framework (see `tabnext-dashboard-skill`).
 
 ## Connecting the MCP server to test the model
 
@@ -171,7 +171,6 @@ Gotchas that cost a session each:
   optional secret is what authenticates.
 
 ## Known gaps
-- **Dashboard creation** — no supported path found. Try the Metadata API first.
 - **File staging** — `POST /ssot/data-streams` needs a CSV already staged in S3, and staging needs
   a live Lightning session (wizard, or the proven-but-unpackaged in-page route). CLI-only ingest
   waits on the Bulk Ingestion API: connected app, Data Cloud token exchange to the tenant's

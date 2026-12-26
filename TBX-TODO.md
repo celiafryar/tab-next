@@ -11,7 +11,7 @@ the Bluebikes ingest-and-create session.
 | `tbx-semantic-model` | `create` / `retrieve` / `deploy` / `describe` | create + granular add proven |
 | `tbx-workspace` | `create` / `attach` / `digest` | all three verified 2026-08-07 |
 | `tbx-viz` | `create` / `read` / `recreate` | read verified via `.uaviz` metadata; create not exercised |
-| `tbx-dashboard` | `digest` / `create` | retrieve verified; create validated, not performed |
+| `tabnext-dashboard-skill` (formerly `tbx-dashboard`) | `create` / `digest` / `port` | create and retrieve verified; port not run end to end |
 | `tbx-datatransform` | union/reshape DLOs | APPEND + STL format captured |
 | `tbx` | orchestrator, routes to the above | not started |
 
@@ -43,13 +43,13 @@ Every one of these was catchable before load and permanent afterward. Ask, don't
 
 ## Unsolved / needs investigation
 
-- **Dashboard creation. RESOLVED IN PART 2026-08-12.** The sObject layer is read-only
-  (`AnalyticsDashboard` and every `*WidgetDef` are `createable: false`), but the **Metadata API has a
-  dashboard type**: `AnalyticsDashboard`, suffix `.uadash`. All 24 dashboards in `{{YOUR_DEV_ORG}}`
-  retrieved with full widget lists and grid geometry, and a `--dry-run` deploy of a new developer
-  name returned `State: Created`. **Still open:** deploy one for real into a throwaway workspace and
-  confirm it opens with every widget rendering. Same correction applied to `AnalyticsVisualization`
-  (`.uaviz`) and `AnalyticsWorkspace` (`.uawork`), both of which also retrieve.
+- **Dashboard creation. RESOLVED 2026-12-26.** It works through the Tableau Next Beta MCP connector
+  (`create_dashboard`, `edit_dashboard`) and, since 2026-08-18, through an App Template Framework
+  `DashboardUpsert` node. A real Metadata API deploy (`.uadash`) failed on 2026-08-14 even though the
+  `--dry-run` returned `State: Created`, and a direct REST create failed too. Retrieve still works for
+  `AnalyticsDashboard`, `AnalyticsVisualization` (`.uaviz`) and `AnalyticsWorkspace` (`.uawork`).
+  **Still open:** metric, image, button and container widgets, and multi-page dashboards, through the
+  connector.
 - **The general lesson.** An sObject describe reporting `createable: false` says nothing about the
   Metadata API. Run `sf org list metadata-types` before recording anything as unwritable.
 - **Dataspace filters.** Shape is known (see the ingest notes) but creating one against the
