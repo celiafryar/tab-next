@@ -48,7 +48,7 @@ Building a dashboard adds content to the org, so agree on the workspace and layo
   {"operation": "upsert_filter_widget", "widget": {"name": "region_filter", "label": "Region", "type": "filter",
     "source": {"id": "<model id>", "name": "<model API name>"},
     "parameters": {"viewType": "toggle", "filterOption": {"dataType": "Text", "objectName": "<data object>",
-      "fieldName": "<dimension>", "selectionType": "single"}}}},
+      "fieldName": "<dimension>", "selectionType": "multiple"}}}},
   {"operation": "upsert_visualization_widget", "widget": {"name": "main_table", "type": "visualization",
     "source": {"id": "<viz id>", "name": "<viz name>"},
     "parameters": {"isTitleHidden": true, "legendPosition": "Right",
@@ -67,6 +67,9 @@ What the first build taught:
 - **To change a saved widget, include its `id`** in the upsert. Read the ids with `get_dashboard`. Use
   `move_widget` to change position or size.
 - **`receiveFilterSource: {"filterMode": "all"}`** makes a visualization respond to the filters.
+- **`selectionType` is `single` or `multiple`**, separate from how the filter looks. With `multiple`, `toggle` buttons
+  add and remove values with ordinary clicks. Ctrl+click adds one too. No selection means every value. Verified
+  2026-12-26: a two-region download held both regions and matched the source.
 - **Long text is cut off with "..."** instead of growing the box. Use short lines and a taller widget.
 - **A 502 does not say whether the call ran.** List the workspace's assets before repeating anything that
   creates.
