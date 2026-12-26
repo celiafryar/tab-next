@@ -1,14 +1,15 @@
 ---
-name: tbx-datatransform
+name: tabnext-datatransform-skill
 description: >-
   Combine, reshape, filter, and aggregate Data 360 Data Lake Objects using Batch Data Transforms —
   including UNION, which Data Cloud calls APPEND. Covers the STL definition format, the REST
   lifecycle (create/run/cancel/retry/status), and the field-alignment rules that decide whether a
   union produces real rows or silent nulls. Use when several source files must present as one table,
   or when a DLO needs cleaning or reshaping after ingest.
+  Formerly named tbx-datatransform.
 ---
 
-# tbx-datatransform — union and reshape Data Lake Objects
+# tabnext-datatransform-skill: union and reshape Data Lake Objects
 
 **A union in Data Cloud is called APPEND.** That is the single most useful thing in this file; it is
 not called union anywhere in the UI or the definition format.
@@ -32,7 +33,7 @@ Append maps **by column name**, and the dialog states the consequence plainly:
 
 So a name or type mismatch does not error. It silently fills that column with nulls for every row
 from the mismatched source. **Align the sources before you build the transform.** If two DLOs
-disagree, rebuild the offending stream (`tbx-dataobject edit` — delete and recreate against the same
+disagree, rebuild the offending stream (`tabnext-dataobject-skill edit`: delete and recreate against the same
 staged file, no re-upload needed). When both sides match, all columns auto-map with green checks and
 you touch nothing.
 
@@ -43,7 +44,7 @@ you touch nothing.
    apply the transform **across all data spaces**; DMO sources **restrict it to one**.
 3. The **Output node creates a brand new DLO**, so it asks the same permanent questions as ingest:
    Object Name, API Name, **Category** (defaults to `Profile` — reference data wants **`Other`**),
-   and **Primary Key**. Same checklist as `tbx-dataobject prep`.
+   and **Primary Key**. Same checklist as `tabnext-dataobject-skill prep`.
 
 **Name every node.** Nodes default to `Append 0` / `Output 0`, and those defaults land in the saved
 definition and in the graph, where they are useless to the next reader. Rename via the pencil beside
@@ -111,5 +112,5 @@ Cloud SQL. Worth pulling on if you ever need to see or hand-write the generated 
   *"missing property 'type' that is to contain type id"* without listing valid ids. Build one in the
   UI, `GET` it, and use that as your template. That is how `STL` was found.
 
-Related: `tbx-dataobject` (get the files in, and fix mismatched types), `tbx-semantic-model`
-(consume the unioned DLO), `tbx`.
+Related: `tabnext-dataobject-skill` (get the files in, and fix mismatched types), `tabnext-semantic-model-skill`
+(consume the unioned DLO), `tabnext-skill`.

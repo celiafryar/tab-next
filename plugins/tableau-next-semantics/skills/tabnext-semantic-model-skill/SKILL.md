@@ -1,5 +1,5 @@
 ---
-name: tbx-semantic-model
+name: tabnext-semantic-model-skill
 description: >-
   Create, read, modify, and delete Tableau Next semantic models entirely over REST, using GRANULAR
   per-item endpoints instead of the dangerous full-model PUT. Verbs: create (a new model from
@@ -7,9 +7,10 @@ description: >-
   relationships), deploy, delete. Use whenever building or changing a semantic model against a
   Data 360 org. Owns the mechanics; tableau-semantics-dx owns the authoring rules (formula syntax,
   metric shape, description style).
+  Formerly named tbx-semantic-model.
 ---
 
-# tbx-semantic-model — model lifecycle over REST, one item at a time
+# tabnext-semantic-model-skill: model lifecycle over REST, one item at a time
 
 **No VS Code extension is needed at any step.** Create, read, write, validate, and delete all work
 from `sf api request rest`. Verified 2026-08-06.
@@ -143,15 +144,15 @@ Unknown property -> `Unrecognized field "x"`. Missing required param -> named ou
 guessing. No known-properties dump, so it is yes/no per name.
 
 ## Sequence for a model from scratch
-1. `tbx-dataobject prep` + `load` the source files (keys and types are permanent — get them right).
+1. `tabnext-dataobject-skill prep` + `load` the source files (keys and types are permanent, so get them right).
 2. `POST /ssot/semantic/models` — three fields.
 3. `POST …/data-objects` per table with `shouldIncludeAllFields: true`.
 4. `POST …/relationships` per join. Graph must be **acyclic**; `ManyToOne` needs a load-time primary
    key on the parent. See `tableau-semantic-relationships`.
 5. Descriptions, calcs, metrics — see `tableau-semantics-dx` for syntax and the 255-char cap.
 6. `GET …/validate?`, then verify actual numbers.
-7. Attach to a workspace — see `tbx-workspace`.
+7. Attach to a workspace: see `tabnext-workspace-skill`.
 
-Related: `tbx-dataobject`, `tbx-workspace`, `tableau-semantics-dx` (authoring rules),
+Related: `tabnext-dataobject-skill`, `tabnext-workspace-skill`, `tableau-semantics-dx` (authoring rules),
 `tableau-semantic-relationships`, `tableau-business-preferences`, `tableau-semantic-geo-roles`,
 `semantic-descriptions-from-spreadsheet`.

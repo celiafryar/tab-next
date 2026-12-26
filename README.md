@@ -2,7 +2,7 @@
 
 A Claude Code **plugin marketplace** of pro-code skills for building **Tableau Next / Salesforce Data 360** analytics as code. Load CSVs into Data Cloud with the right keys and types, build and deploy semantic models, define relationships and cardinality, assign geographic roles, wire up workspaces, and teach the agent your business language. Everything is version-controlled in Git and tuned for **Tableau Pulse** and **Agentforce**.
 
-> A marketplace is simply a Git repo that Claude Code can install plugins from. You add this repo once, install the plugin below, and its skills load automatically. They trigger on their own when you work on Tableau Next assets, or you can call one by name (for example, `/tableau-semantics-dx` or `/tbx-dataobject load`).
+> A marketplace is simply a Git repo that Claude Code can install plugins from. You add this repo once, install the plugin below, and its skills load automatically. They trigger on their own when you work on Tableau Next assets, or you can call one by name (for example, `/tableau-semantics-dx` or `/tabnext-dataobject-skill load`).
 
 ---
 
@@ -32,18 +32,20 @@ The original six field-tested skills. They ride on the Salesforce CLI plus the *
 | **tableau-business-preferences** | Authors and tests the instruction file that teaches the agent business language, intent and safe defaults. Carries what live testing proved about which instructions the agent actually obeys, which is not what the documentation implies. | the agent misreads a word, returns a right number that answers the wrong question, or ignores an instruction. |
 | **snowflake-dbt-to-semantic-metadata** | The front end for migrations: pulls existing descriptions, types and keys out of Snowflake or a dbt project and normalizes them into the workbook the other skills consume. Stops you retyping metadata the customer already wrote. | migrate an existing Snowflake or dbt semantic layer into Tableau Next. |
 
-### The `tbx-*` lifecycle family
+### The `tabnext` lifecycle family
 
-Seven newer skills that run the full asset lifecycle **entirely over REST**. No VS Code extension is required for anything in this family; the Salesforce CLI alone does it all. Start with `/tbx` and it routes to the right specific skill.
+Seven newer skills that run the full asset lifecycle **entirely over REST**. No VS Code extension is required for anything in this family; the Salesforce CLI alone does it all. Start with `/tabnext-skill` and it routes to the right specific skill.
+
+These skills were named `tbx-*` until December 26, 2026. `tbx` is now `tabnext-skill`, and `tbx-viz` is now `tabnext-viz-skill`, with the rest following the same pattern.
 
 | Skill | What it does | Status |
 |---|---|---|
-| **tbx** | Orchestrator. Owns the end-to-end sequences: build a workspace from raw CSVs, or digest an existing workspace and recreate it elsewhere. | routes to the family |
-| **tbx-dataobject** | Loads CSV files as data streams and Data Lake Objects over the documented Connect REST API, including the load-time primary key that Many-to-One cardinality depends on. Its `prep` verb is a pre-load audit of keys, types, category, and headers, all of which are permanent after load. | verified live |
-| **tbx-semantic-model** | Creates, reads, modifies, and deletes semantic models through granular per-item endpoints instead of the dangerous full-model PUT. Create is three fields; objects, calcs, metrics, and relationships are one POST each. | verified live |
-| **tbx-datatransform** | Combines and reshapes Data Lake Objects with Batch Data Transforms, including UNION, which Data Cloud calls APPEND. Covers the STL definition format and the field-alignment rules that decide whether a union produces real rows or silent nulls. | verified live; STL export/import round-trip not yet exercised |
-| **tbx-workspace** | Creates workspaces, attaches assets to them, and digests what an existing workspace holds. Create and attach ride on Aura actions the UI uses, since no documented REST path exists yet. | partial: create and attach verified, digest designed but not yet exercised |
-| **tbx-viz** | Reads, versions, and ports visualizations. The real chart spec is the Metadata API's `.uaviz-meta.xml`, whose `visualSpecification` is base64-encoded JSON holding marks, encodings, axes, and all formatting. | partial: reading verified live, create not yet exercised |
+| **tabnext-skill** | Orchestrator. Owns the end-to-end sequences: build a workspace from raw CSVs, or digest an existing workspace and recreate it elsewhere. | routes to the family |
+| **tabnext-dataobject-skill** | Loads CSV files as data streams and Data Lake Objects over the documented Connect REST API, including the load-time primary key that Many-to-One cardinality depends on. Its `prep` verb is a pre-load audit of keys, types, category, and headers, all of which are permanent after load. | verified live |
+| **tabnext-semantic-model-skill** | Creates, reads, modifies, and deletes semantic models through granular per-item endpoints instead of the dangerous full-model PUT. Create is three fields; objects, calcs, metrics, and relationships are one POST each. | verified live |
+| **tabnext-datatransform-skill** | Combines and reshapes Data Lake Objects with Batch Data Transforms, including UNION, which Data Cloud calls APPEND. Covers the STL definition format and the field-alignment rules that decide whether a union produces real rows or silent nulls. | verified live; STL export/import round-trip not yet exercised |
+| **tabnext-workspace-skill** | Creates workspaces, attaches assets to them, and digests what an existing workspace holds. Create and attach ride on Aura actions the UI uses, since no documented REST path exists yet. | partial: create and attach verified, digest designed but not yet exercised |
+| **tabnext-viz-skill** | Reads, versions, and ports visualizations. The real chart spec is the Metadata API's `.uaviz-meta.xml`, whose `visualSpecification` is base64-encoded JSON holding marks, encodings, axes, and all formatting. | partial: reading verified live, create not yet exercised |
 | **tabnext-dashboard-skill** (formerly tbx-dashboard) | Builds and edits dashboards through the Tableau Next Beta MCP connector: text, filters, visualizations, and their placement. Also digests dashboard structure, retrieves a whole dashboard as a `.uadash-meta.xml`, and finds which dashboards use a metric before you rename it. | partial: create, edit, and retrieve verified live; metric, image, button, and container widgets not yet exercised through the connector |
 
 The status column is honest by design. "Verified live" means exercised against a live org with the result checked; "partial" and "unsolved" mean exactly that. Open threads live in `TBX-TODO.md` at the repo root.
@@ -60,7 +62,7 @@ Installing **`tableau-next-app-templates`** adds **one skill**. It answers a dif
 
 It bundles the `CSV_Example` and `superstore_demo_template` reference implementations plus the Superstore case study under `references/`, so the file shapes are on disk rather than described. The **proven path** is documented separately: `references/proven-path.md` in the skill is the verified build-package-install-verify recipe (1GP unmanaged package, installation URL, the three install errors and their fixes), and `docs/Sales-Opportunity-Insights-Proven-Path.html` at the repo root is the evidence walkthrough with the primary-source payloads behind every step. It also covers the no-code route, Tableau Next's Templates page and Create App, whose silent failures (cross-workspace visualizations dropped from the closure, the semantic model never included, one-app-per-asset claims that survive app deletion) all surface as one misleading `ACCESS_DENIED` on the dashboard; the skill decodes it and gives the recipe that installs. **Origin:** the Salesforce `aftest` template pack, redistributed here rather than XeoMatrix-authored; see `references/PROVENANCE.md` in the skill.
 
-**The families chain.** Extract metadata with the Snowflake/dbt skill or start from a workbook. Load the files with `tbx-dataobject`, getting keys and types right the one time that matters. Build the model with `tbx-semantic-model` or the VS Code loop. Describe, relate, and geo-role it. Wire it into a workspace. Then teach the agent how the business speaks with Business Preferences, and test it against a precomputed answer key. Each step hands the next a known shape.
+**The families chain.** Extract metadata with the Snowflake/dbt skill or start from a workbook. Load the files with `tabnext-dataobject-skill`, getting keys and types right the one time that matters. Build the model with `tabnext-semantic-model-skill` or the VS Code loop. Describe, relate, and geo-role it. Wire it into a workspace. Then teach the agent how the business speaks with Business Preferences, and test it against a precomputed answer key. Each step hands the next a known shape.
 
 ---
 
@@ -76,7 +78,7 @@ Additionally, for the authoring family's retrieve/deploy loop:
 
 - **VS Code** (or Cursor) with the **Salesforce Extension Pack** and the **Salesforce Tableau Semantics** extension. The extension has nineteen commands, including Create and Deploy New Semantic Model, Clone and Retrieve Remote Model, ERD visualize and compare, and Test Model; the quick start below uses three of them.
 
-The `tbx-*` family needs none of the VS Code tooling.
+The `tabnext` family needs none of the VS Code tooling.
 
 Tip for org login: `sf org login web` against the generic login page can time out. Target your org's own domain instead:
 `sf org login web --instance-url https://YOUR-DOMAIN.my.salesforce.com --alias my-org --set-default -b chrome`.
@@ -114,11 +116,11 @@ Use the `/plugin` menu to add, update, disable, or remove marketplaces and plugi
 
 ### Path B: build from raw CSVs over REST
 
-1. **`/tbx-dataobject prep`** audits every file first. Primary key, field types, and category are permanent after load, so the skill asks about anything that looks off rather than choosing silently.
-2. **`/tbx-dataobject load`** creates one data stream per file with the primary key set at load time, runs the ingest, and reconciles processed row counts against the source.
-3. **`/tbx-semantic-model create`** makes the model (three fields), then adds one data object per table with `shouldIncludeAllFields: true`, then relationships one POST each.
+1. **`/tabnext-dataobject-skill prep`** audits every file first. Primary key, field types, and category are permanent after load, so the skill asks about anything that looks off rather than choosing silently.
+2. **`/tabnext-dataobject-skill load`** creates one data stream per file with the primary key set at load time, runs the ingest, and reconciles processed row counts against the source.
+3. **`/tabnext-semantic-model-skill create`** makes the model (three fields), then adds one data object per table with `shouldIncludeAllFields: true`, then relationships one POST each.
 4. Descriptions, calculated fields, metrics, and preferences follow through the authoring family.
-5. **`/tbx-workspace create` and `attach`** wire the model and its data objects into a workspace. Attach both, or the workspace looks empty.
+5. **`/tabnext-workspace-skill create` and `attach`** wire the model and its data objects into a workspace. Attach both, or the workspace looks empty.
 
 A blank intake template for the description workflow (tables, fields, roles, primary keys, relationships, business synonyms) can be produced by the `semantic-descriptions-from-spreadsheet` skill on request.
 
@@ -228,12 +230,12 @@ tab-next/
         tableau-semantic-geo-roles/
         tableau-business-preferences/
         snowflake-dbt-to-semantic-metadata/
-        tbx/
-        tbx-dataobject/
-        tbx-semantic-model/
-        tbx-datatransform/
-        tbx-workspace/
-        tbx-viz/
+        tabnext-skill/
+        tabnext-dataobject-skill/
+        tabnext-semantic-model-skill/
+        tabnext-datatransform-skill/
+        tabnext-workspace-skill/
+        tabnext-viz-skill/
         tabnext-dashboard-skill/
     tableau-next-app-templates/      # one plugin, one skill
       .claude-plugin/

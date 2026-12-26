@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "XeoMatrix skills for Tableau Next / Data 360: build semantic models as code, then package the whole app as an installable template that ships its own data.",
-    "version": "2.12.0"
+    "version": "2.13.0"
   },
   "plugins": [
     {
       "name": "tableau-next-semantics",
       "source": "./plugins/tableau-next-semantics",
-      "description": "BUILD THE MODEL. Pro-code toolkit for Tableau Next / Data 360: load CSVs as data streams and Data Lake Objects (with the load-time primary key), build semantic models over granular REST endpoints, wire up workspaces, read visualizations, and build and read dashboards. Bundles thirteen skills, including the tbx-* family.",
+      "description": "BUILD THE MODEL. Pro-code toolkit for Tableau Next / Data 360: load CSVs as data streams and Data Lake Objects (with the load-time primary key), build semantic models over granular REST endpoints, wire up workspaces, read visualizations, and build and read dashboards. Bundles thirteen skills, including the tabnext-*-skill family.",
       "category": "data",
       "tags": [
         "agentforce",

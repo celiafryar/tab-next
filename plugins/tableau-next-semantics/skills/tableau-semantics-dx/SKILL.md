@@ -31,8 +31,8 @@ and deployed back. All steps are proven against a real Partner/OrgFarm demo org.
 > POST /ssot/semantic/models/<model>/relationships?
 > POST /ssot/semantic/models/<model>/calculated-dimensions?  # …-measurements, metrics, groupings, parameters
 > ```
-> **For mechanics — create, read, add, deploy, delete — use `tbx-semantic-model`.**
-> **For loading source data / data streams / DLOs / primary keys, use `tbx-dataobject`.**
+> **For mechanics (create, read, add, deploy, delete), use `tabnext-semantic-model-skill`.**
+> **For loading source data / data streams / DLOs / primary keys, use `tabnext-dataobject-skill`.**
 >
 > **What this skill is still the authority on:** formula syntax, calculated dimension and measure
 > shape, metric rules (`aggregationType` matching, grain, filters, `isCumulative`), description
@@ -392,7 +392,7 @@ in S3. The UI stages it via `SfDriveController/ACTION$generateSFDrivePresignedCr
 `PUT /sfdrive/a360-prod2-<tenant>/flup-fileUploads/dc_file_upload/<userId>/<ISO ts>/<file>`. The PUT
 itself is ordinary HTTP; only the credential fetch is Aura. In-page staging (presign + PUT run
 inside the page) was proven live 2026-08-06 but is not packaged as a skill path; see
-`tbx-dataobject load` for the current staging options and the honest-verification rules. The
+`tabnext-dataobject-skill load` for the current staging options and the honest-verification rules. The
 **Bulk Ingestion API** is the eventual CLI-only route, but it lives on the tenant's `c360a` host
 behind a Data Cloud token exchange and needs a connected app plus an Ingestion API connector.
 

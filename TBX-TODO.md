@@ -1,27 +1,27 @@
 # TBX TODO — open threads and future ideas
 
-Running list of things worth exploring for the `tbx-*` skill family. Started 2026-08-06 during
+Running list of things worth exploring for the `tabnext` skill family (formerly `tbx-*`). Started 2026-08-06 during
 the Bluebikes ingest-and-create session.
 
 ## Skill family (planned)
 
 | Skill | Verbs | Status |
 |---|---|---|
-| `tbx-dataobject` | `prep` / `load` / `edit` / `delete` | ingest mechanics proven, skill not written |
-| `tbx-semantic-model` | `create` / `retrieve` / `deploy` / `describe` | create + granular add proven |
-| `tbx-workspace` | `create` / `attach` / `digest` | all three verified 2026-08-07 |
-| `tbx-viz` | `create` / `read` / `recreate` | read verified via `.uaviz` metadata; create not exercised |
+| `tabnext-dataobject-skill` | `prep` / `load` / `edit` / `delete` | ingest mechanics proven, skill not written |
+| `tabnext-semantic-model-skill` | `create` / `retrieve` / `deploy` / `describe` | create + granular add proven |
+| `tabnext-workspace-skill` | `create` / `attach` / `digest` | all three verified 2026-08-07 |
+| `tabnext-viz-skill` | `create` / `read` / `recreate` | read verified via `.uaviz` metadata; create not exercised |
 | `tabnext-dashboard-skill` (formerly `tbx-dashboard`) | `create` / `digest` / `port` | create and retrieve verified; port not run end to end |
-| `tbx-datatransform` | union/reshape DLOs | APPEND + STL format captured |
-| `tbx` | orchestrator, routes to the above | not started |
+| `tabnext-datatransform-skill` | union/reshape DLOs | APPEND + STL format captured |
+| `tabnext-skill` | orchestrator, routes to the above | not started |
 
 Design principles agreed:
 - **Small, single-concern skills** over one large one, so a side-track doesn't partially unload it.
-- **Verb-style invocation** (`/tbx-dataobject load`).
+- **Verb-style invocation** (`/tabnext-dataobject-skill load`).
 - **Accept an optional schema** for finer control; otherwise **ask questions when something looks
   off** rather than silently choosing. See the pre-load checklist below.
 
-## Pre-load checklist for `tbx-dataobject prep`
+## Pre-load checklist for `tabnext-dataobject-skill prep`
 
 Every one of these was catchable before load and permanent afterward. Ask, don't assume:
 - **Primary key uniqueness.** The wizard *requires* a PK but does not check uniqueness. Bluebikes
@@ -68,7 +68,7 @@ Every one of these was catchable before load and permanent afterward. Ask, don't
   (`/ssot/connections?connectorType=` accepts only `UploadedFiles` and `SalesforceDotCom` in the
   orgs tested). Next action: stand up a connected app + Ingestion API connector in a test org and
   verify the token exchange end to end. Until then, staging = wizard (manual or browser-driven).
-- **UNION solved via Batch Data Transform (APPEND).** See `tbx-datatransform`. Still open:
+- **UNION solved via Batch Data Transform (APPEND).** See `tabnext-datatransform-skill`. Still open:
   export/import round-trip of an STL definition, and creating one over REST from scratch.
 - **Transform-created DLOs have NO dataspace, and it blocks the semantic model.** A DLO produced by
   a Batch Data Transform Output node is not a member of any data space, unlike a stream-created one
@@ -104,7 +104,7 @@ Open threads:
   visualizations are Table or Radial layouts (`Product Family Table`, `Rep Table`,
   `Region Product Opps Table`, `Spiral Booking Amount`, `Donut for Spiral Booking Amount`). Remove
   them from the template AND from the `Sales Insights and Analysis` dashboard's widgets, or the
-  dashboard task will 403. Check each remaining chart reads clean at 67.0 first (tbx-viz, R11).
+  dashboard task will 403. Check each remaining chart reads clean at 67.0 first (tabnext-viz-skill, R11).
 - **Why did the Sales Opportunity closure add fail silently four times, then succeed later?** Same
   workspace, same session, no feedback either way. Unknown. Treat a Select that does not close as a
   rejected add.

@@ -138,7 +138,7 @@ Dashboards are user-led; this skill's job is to make the conversation cheap. Bef
 dashboard is built, generate a **simple static HTML mock** of the proposed layout (metric tiles,
 charts, filters, rough placement), show it to the user, and iterate until they approve. Keep it
 deliberately low-fi: the mock exists to decide WHAT to build, not to look like Tableau. Then
-build only the approved items (`tbx-viz` for charts, then `create` above for the dashboard).
+build only the approved items (`tabnext-viz-skill` for charts, then `create` above for the dashboard).
 
 Bake the platform limits into the mock so the discussion stays honest:
 - A metric tile's title is the metric's label; there is **no per-widget title override**.
@@ -204,4 +204,4 @@ renders fine in its own dialog and in a **new** dashboard. The widget holds a st
 Fix: hard refresh, remove and re-add the widget, or use a new dashboard. Warn customers about this;
 the error names nothing useful and looks like a broken metric.
 
-Related: `tbx-viz` (visualizations), `tbx-workspace`, `tbx-semantic-model`.
+Related: `tabnext-viz-skill` (visualizations), `tabnext-workspace-skill`, `tabnext-semantic-model-skill`.

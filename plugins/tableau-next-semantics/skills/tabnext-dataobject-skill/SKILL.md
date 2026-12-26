@@ -1,15 +1,16 @@
 ---
-name: tbx-dataobject
+name: tabnext-dataobject-skill
 description: >-
   Load CSV files into Salesforce Data 360 / Data Cloud as data streams and Data Lake Objects
   over REST — including the load-time Primary Key that Many-to-One relationships depend
   on. Verbs: prep (audit files before loading), load (stage + create + ingest a new file), verify
   (prove rows landed, not just HTTP 200), edit/rebuild (delete + recreate against the staged
   file), delete (teardown). Use when adding source data for Tableau Next, when a DLO has the
-  wrong field types or key, or when auditing CSVs before ingest. Companion to tbx-semantic-model.
+  wrong field types or key, or when auditing CSVs before ingest. Companion to tabnext-semantic-model-skill.
+  Formerly named tbx-dataobject.
 ---
 
-# tbx-dataobject — get files into Data 360 as Data Lake Objects
+# tabnext-dataobject-skill: get files into Data 360 as Data Lake Objects
 
 Everything after staging is the documented **Data 360 Connect REST API** — no VS Code extension
 at any step. Staging the file itself still needs a Lightning session (see `load`). Verified end
@@ -310,5 +311,5 @@ as a single table, map the DLOs onto one **DMO** in the Data Model layer. The se
 consumes DMOs fine (`dataObjectType: "Dmo"`, `*__dlm`) and can mix Dmo and Dlo in one model.
 DMO mapping is not yet captured — see `TBX-TODO.md`.
 
-Related: `tbx-semantic-model` (build the model over these objects), `tableau-semantics-dx`
+Related: `tabnext-semantic-model-skill` (build the model over these objects), `tableau-semantics-dx`
 (authoring rules for calcs, metrics, descriptions).

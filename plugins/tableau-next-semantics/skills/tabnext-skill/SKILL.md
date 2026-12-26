@@ -1,52 +1,53 @@
 ---
-name: tbx
+name: tabnext-skill
 description: >-
-  Orchestrator for the tbx-* Tableau Next / Data 360 skill family. Routes a request to the right
-  specific skill (tbx-dataobject, tbx-semantic-model, tbx-workspace, tbx-viz, tabnext-dashboard-skill) and
+  Orchestrator for the tabnext family of Tableau Next / Data 360 skills. Routes a request to the right
+  specific skill (tabnext-dataobject-skill, tabnext-semantic-model-skill, tabnext-workspace-skill, tabnext-viz-skill, tabnext-dashboard-skill) and
   owns the end-to-end sequences — build a workspace from raw CSVs, or digest an existing workspace
   and recreate it elsewhere. Start here when the task spans more than one layer.
+  Formerly named tbx.
 ---
 
-# tbx — Tableau Next end to end
+# tabnext-skill: Tableau Next end to end
 
-Router for the `tbx-*` family. Load the specific skill you need rather than everything; each is
+Router for the `tabnext` family. Load the specific skill you need rather than everything; each is
 single-concern so a side-track doesn't cost you the rest.
 
 ## Which skill
 
 | You want to… | Skill | Verbs |
 |---|---|---|
-| Audit CSVs, load them as data streams / DLOs, set the load-time primary key | **`tbx-dataobject`** | `prep` `load` `edit` `delete` |
-| Create or change a semantic model, add objects / calcs / metrics / relationships | **`tbx-semantic-model`** | `create` `describe` `add` `deploy` `delete` |
-| Create a workspace, attach assets, enumerate what a workspace holds | **`tbx-workspace`** | `create` `attach` `digest` |
-| Read or build a visualization | **`tbx-viz`** | `read` `create` `recreate` |
+| Audit CSVs, load them as data streams / DLOs, set the load-time primary key | **`tabnext-dataobject-skill`** | `prep` `load` `edit` `delete` |
+| Create or change a semantic model, add objects / calcs / metrics / relationships | **`tabnext-semantic-model-skill`** | `create` `describe` `add` `deploy` `delete` |
+| Create a workspace, attach assets, enumerate what a workspace holds | **`tabnext-workspace-skill`** | `create` `attach` `digest` |
+| Read or build a visualization | **`tabnext-viz-skill`** | `read` `create` `recreate` |
 | Build, edit, or read a dashboard | **`tabnext-dashboard-skill`** | `create` `digest` `port` |
 | Formula syntax, metric rules, description authoring, geo roles | `tableau-semantics-dx` and friends | — |
 
 ## Sequence A — build from raw files
 
-1. **`tbx-dataobject prep`** — audit every file first. Keys, types, and category are **permanent
+1. **`tabnext-dataobject-skill prep`**: audit every file first. Keys, types, and category are **permanent
    after load**. Ask the user about anything that looks off; do not choose silently.
-2. **`tbx-dataobject load`** — one stream per file, then `actions/run`, then **`verify`**: rows
+2. **`tabnext-dataobject-skill load`**: one stream per file, then `actions/run`, then **`verify`**: rows
    landed equals rows sent, `lastProcessedRecords` equals `totalRecords`, provenance ledger
    printed. An HTTP 200 is not a load.
-3. **`tbx-semantic-model create`** — three fields, then `add` one object per table with
+3. **`tabnext-semantic-model-skill create`**: three fields, then `add` one object per table with
    `shouldIncludeAllFields: true`.
 4. Relationships, descriptions, calcs, metrics — `tableau-semantic-relationships`,
    `tableau-semantics-dx`, `tableau-business-preferences`.
-5. **`tbx-workspace create` + `attach`** — attach the semantic model *and* the data objects, or the
+5. **`tabnext-workspace-skill create` + `attach`**: attach the semantic model *and* the data objects, or the
    workspace looks empty.
 6. **Mock first, then build only what the user approves.** Generate a simple static HTML mock of
    the proposed visualizations and dashboard layout, discuss it with the user, and iterate; keep
-   it low-fi. Then `tbx-viz` for the approved charts, and `tabnext-dashboard-skill` for the dashboard. This family's job is everything BEFORE this point: once the semantic model is
+   it low-fi. Then `tabnext-viz-skill` for the approved charts, and `tabnext-dashboard-skill` for the dashboard. This family's job is everything BEFORE this point: once the semantic model is
    loaded with its definitions, visualization and dashboard design is user-led, not automated.
 
 ## Sequence B — digest an existing workspace and recreate it elsewhere
 
-1. **`tbx-workspace digest`** — enumerate assets by type via `analytics.browse` on the documented
+1. **`tabnext-workspace-skill digest`**: enumerate assets by type via `analytics.browse` on the documented
    GraphQL endpoint, or straight SOQL.
-2. **`tbx-semantic-model describe`** — GET the model. **Unescape HTML** before reusing any string.
-3. **`tbx-viz read`** — `AnalyticsVisualization` + its `AnalyticsVizField` rows.
+2. **`tabnext-semantic-model-skill describe`**: GET the model. **Unescape HTML** before reusing any string.
+3. **`tabnext-viz-skill read`**: `AnalyticsVisualization` + its `AnalyticsVizField` rows.
 4. **`tabnext-dashboard-skill digest`**: read the structure, then rebuild it with `create`.
 5. Recreate in dependency order: data objects -> semantic model -> workspace -> viz -> dashboards.
    Repoint `AnalyticsWorkspaceId` and any `SemanticObjectApiName` / `SemanticFieldApiName`.

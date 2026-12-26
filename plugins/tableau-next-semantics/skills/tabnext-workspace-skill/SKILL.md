@@ -1,13 +1,14 @@
 ---
-name: tbx-workspace
+name: tabnext-workspace-skill
 description: >-
   Create Tableau Next workspaces, attach data/semantic-model/viz assets to them, and DIGEST an
   existing workspace (enumerate every asset it contains) so it can be recreated elsewhere. Verbs:
   create, attach, digest. Use when standing up a new Tableau Next workspace, wiring assets into
   one, or auditing/porting what an existing workspace holds.
+  Formerly named tbx-workspace.
 ---
 
-# tbx-workspace — create, attach, and digest Tableau Next workspaces
+# tabnext-workspace-skill: create, attach, and digest Tableau Next workspaces
 
 **Status: all three verbs verified live 2026-08-07** (create and attach through the UI flow, digest
 over SOQL). One digest nuance learned: the GraphQL `browse(where: {AssetApiName: {eq: "<ws>"}})`
@@ -34,7 +35,7 @@ REST equivalent, and `AnalyticsWorkspace` is `createable: false` on the sObject 
 **But there is a supported path worth trying first (added 2026-08-12).** `AnalyticsWorkspace` is a
 Metadata API type, suffix `.uawork`, directory `analyticsWorkspaces/`. Retrieve is verified, with 19
 workspaces coming back cleanly from `{{YOUR_DEV_ORG}}`, which means a workspace can at minimum be
-versioned and diffed as a file. Deploy has **not** been tested. Same lesson as `tbx-viz` and
+versioned and diffed as a file. Deploy has **not** been tested. Same lesson as `tabnext-viz-skill` and
 `tabnext-dashboard-skill`: an sObject describe saying `createable: false` says nothing about the Metadata API,
 so check `sf org list metadata-types` before concluding a thing cannot be written.
 
@@ -144,10 +145,10 @@ all five.
 
 | Asset | Create path | Supported? |
 |---|---|---|
-| Data streams / DLOs | `POST /ssot/data-streams` | documented REST ✓ (`tbx-dataobject`) |
-| Semantic model | `POST /ssot/semantic/models` + sub-resources | documented REST ✓ (`tbx-semantic-model`) |
+| Data streams / DLOs | `POST /ssot/data-streams` | documented REST ✓ (`tabnext-dataobject-skill`) |
+| Semantic model | `POST /ssot/semantic/models` + sub-resources | documented REST ✓ (`tabnext-semantic-model-skill`) |
 | Workspace + asset links | `AnalyticsController` Aura for create/attach; `.uawork` metadata retrieves | **undocumented for create**, retrieve supported |
-| Visualization | `.uaviz` metadata, or the `AnalyticsVisualization` sObject | documented ✓ (`tbx-viz`) |
+| Visualization | `.uaviz` metadata, or the `AnalyticsVisualization` sObject | documented ✓ (`tabnext-viz-skill`) |
 | Dashboard | Beta MCP connector or App Template Framework | works; the `.uadash` deploy failed (`tabnext-dashboard-skill`) |
 
-Related: `tbx-dataobject`, `tbx-semantic-model`, `tbx-viz`, `tabnext-dashboard-skill`.
+Related: `tabnext-dataobject-skill`, `tabnext-semantic-model-skill`, `tabnext-viz-skill`, `tabnext-dashboard-skill`.

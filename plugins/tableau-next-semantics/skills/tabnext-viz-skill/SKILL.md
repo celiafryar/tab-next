@@ -1,14 +1,15 @@
 ---
-name: tbx-viz
+name: tabnext-viz-skill
 description: >-
   Read, version, and port Tableau Next visualizations. The real chart spec is the .uaviz-meta.xml
   file from the Metadata API, whose visualSpecification element is base64-encoded JSON holding marks,
   encodings, axes, and formatting; the AnalyticsVisualization / AnalyticsVizField sObjects are the
   queryable view of the same viz. Verbs: read (digest an existing viz), create, recreate (port a viz
   to another workspace). Use when auditing, versioning, or rebuilding visualizations outside the UI.
+  Formerly named tbx-viz.
 ---
 
-# tbx-viz: the chart spec is a metadata file, not an sObject column
+# tabnext-viz-skill: the chart spec is a metadata file, not an sObject column
 
 **Status: read is verified end to end. Create has not been exercised.** Corrected 2026-08-12.
 
@@ -238,4 +239,4 @@ version ceiling, not a general defect.
 A viz spec can get into a corrupted state that survives a revert, producing save error
 `-1665391842`. Save often, and abandon a poisoned sheet rather than fighting it.
 
-Related: `tbx-workspace`, `tabnext-dashboard-skill`, `tbx-semantic-model`.
+Related: `tabnext-workspace-skill`, `tabnext-dashboard-skill`, `tabnext-semantic-model-skill`.
